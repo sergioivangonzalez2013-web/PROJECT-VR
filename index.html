@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PROJECT VR - PASSTHROUGH</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .vr-container {
+      display: flex;
+      flex-direction: row;
+      width: 100vw;
+      height: 100vh;
+    }
+    video {
+      width: 50vw;
+      height: 100vh;
+      object-fit: cover;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="vr-container">
+    <!-- Left Eye View -->
+    <video id="leftEye" autoplay playsinline muted></video>
+
+    <!-- Right Eye View -->
+    <video id="rightEye" autoplay playsinline muted></video>
+  </div>
+
+  <script>
+    // Access the phone's built-in back camera
+    navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: "environment" // "environment" forces it to use the BACK camera
+      },
+      audio: false
+    })
+    .then(function(stream) {
+      // Connect the single camera stream to both video elements
+      document.getElementById('leftEye').srcObject = stream;
+      document.getElementById('rightEye').srcObject = stream;
+    })
+    .catch(function(error) {
+      alert("Camera Error: Please allow camera access to use VR Passthrough.");
+      console.error(error);
+    });
+  </script>
+
+</body>
+</html>
